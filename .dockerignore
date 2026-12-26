@@ -4,6 +4,7 @@
 .claude
 .agents
 .wrangler
+.cloudflare/
 node_modules
 dist
 backups

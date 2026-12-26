@@ -219,7 +219,21 @@ npm run dev        # migrate → register commands → run the bot with tsx
 | `npm run typecheck` | bot, tests and Cloudflare Worker |
 | `npm test` | node:test suite |
 | `npm start` | production: build → register → run (migrations run at boot) |
-| `npx wrangler deploy` | manual Cloudflare Containers deploy (`wrangler.jsonc`, `Dockerfile`) |
+| `npm run worker:dev` | run the Cloudflare entry point with `cf dev` |
+| `npm run worker:build` | build the Worker with `cf build` |
+| `npm run worker:check` | build and inspect the Worker and container configuration locally |
+| `npm run worker:deploy` | manual Cloudflare Containers deploy with `cf` (`cloudflare.config.ts`, `Dockerfile`) |
+
+For the Worker, use the Node version in `.tool-versions`, run `npm ci` and check
+`npx cf auth whoami`. The production container needs `DISCORD_BOT_TOKEN`,
+`CLIENT_ID`, `GUILD_ID` and `DATABASE_URL_UNPOOLED` on the Worker. Keep their
+values out of source control. Check the build with Docker running before
+releasing. The original `wrangler.jsonc` is retained for reference.
+
+The existing Plazero application uses Cloudflare's legacy scheduling policy.
+A deployment dry run warns about this. Keep the current application and
+Durable Object together. [Changing the scheduling policy](https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/)
+requires a replacement application and a separate traffic cutover.
 
 <details>
 <summary><b>🔐 Environment variables</b></summary>

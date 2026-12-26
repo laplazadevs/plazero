@@ -4,7 +4,7 @@
     "type": "module",
     "license": "MIT",
     "engines": {
-        "node": ">=22"
+        "node": ">=22.19.0"
     },
     "scripts": {
         "prepare": "./scripts/prepare-effect.sh",
@@ -34,14 +34,19 @@
         "migrate:rollback:prod": "npm run migrate:prod rollback",
         "migrate:create-db": "npm run migrate create-db",
         "migrate:create-db:prod": "npm run migrate:prod create-db",
-        "setup": "npm run migrate:create-db && npm run migrate:up"
+        "setup": "npm run migrate:create-db && npm run migrate:up",
+        "worker:dev": "cf dev",
+        "worker:build": "cf build",
+        "worker:deploy": "cf deploy",
+        "worker:check": "cf deploy --dry-run"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.5.5",
         "@cloudflare/workers-types": "^5.20261120.1",
+        "cf": "1.4.0",
         "tsx": "^4.23.1",
         "typescript": "^7.0.2",
-        "wrangler": "^4.166.0"
+        "wrangler": "4.177.0"
     },
     "dependencies": {
         "@discordjs/builders": "^1.14.1",
